@@ -1598,12 +1598,13 @@ accent = "#ff0000"
 
     def _update_module_list(self):
         """Update the module list based on category and search."""
-        # Disconnect signals temporarily to prevent multiple triggers
-        try:
-            self.module_list.currentRowChanged.disconnect()
-            self.module_list.itemChanged.disconnect()
-        except:
-            pass
+        # Disconnect each signal independently. PyQt raises TypeError when
+        # a signal is not connected.
+        for signal in (self.module_list.currentRowChanged, self.module_list.itemChanged):
+            try:
+                signal.disconnect()
+            except TypeError:
+                pass
 
         self.module_list.clear()
 
